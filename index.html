@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iishika course catalog</title>
+<meta name="claude:search" content="A course catalog for a small vegetarian cooking school, listing each class with its fee, length and the dishes taught. Visitors browse by cuisine, search for a course or dish, and message the school on WhatsApp to book. Warm turmeric and chilli colours with a drawn cooking pot, like a printed class brochure or menu card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#17120d);--ink:light-dark(#1f1a14,#f6eee2);--soft:light-dark(#5c5246,#c9bca9);--band:light-dark(#f4b223,#3a2a10);--bandink:light-dark(#1f1a14,#fbe3a8);--card:light-dark(#ffffff,#221b14);--line:light-dark(#eadfcc,#3a3026);--hot:light-dark(#b8321c,#ff7a5c);--wa:light-dark(#167a40,#5fd08e);--wabg:#167a40;--tint:light-dark(#fff6e3,#2a2117)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:136px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(26px,4vw,34px)}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{font-size:18px;max-width:34em;margin:14px 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--wabg);color:#fff;font-weight:700;text-decoration:none}
+.btn:focus-visible,input:focus-visible,nav a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-weight:600;font-size:15px}
+.hero svg{width:100%;max-width:420px;justify-self:center}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 12px -10px rgba(0,0,0,.35)}
+nav .find{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 0}
+nav .find input{width:100%;font:inherit;font-size:16px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+nav .scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:none}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:600;background:var(--card)}
+.status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--soft);font-size:15px;margin:0}
+#count{font-weight:700;color:var(--ink)}
+section.cat{margin-top:36px}
+.cat p.lead{color:var(--soft);margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s}
+article.open{border-color:var(--hot);box-shadow:0 4px 14px -8px rgba(0,0,0,.35)}
+article h3{margin:0;font-size:18px;line-height:1.3}
+article h3 button{all:unset;box-sizing:border-box;width:100%;height:120px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:6px 14px;padding:14px 16px}
+article h3 button:hover{background:var(--tint)}
+article h3 button:focus-visible{outline:3px solid var(--hot);outline-offset:-3px;border-radius:16px}
+article.open h3 button{background:var(--tint)}
+.nm{font-weight:700;align-self:start;overflow:hidden}
+.nm b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:700}
+.nm small{display:block;font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+article h3 .fee{align-self:start;font-size:18px}
+article h3 .meta{grid-column:1;align-self:end;font-size:14px;line-height:1.35}
+.chev{grid-column:2;align-self:end;justify-self:end;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--hot)}
+.chev::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+article.open .chev::after{transform:translateY(2px) rotate(-135deg)}
+.more{padding:14px 16px 16px;display:grid;gap:12px;border-top:1px solid var(--line)}
+.more[hidden]{display:none}
+.more .lbl{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0}
+.dishes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.dishes li{padding:4px 10px;border-radius:999px;background:var(--tint);border:1px solid var(--line);font-size:15px}
+.more p{margin:0;font-size:15px}
+.ask{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:var(--wabg);color:#fff;font-weight:700;text-decoration:none}
+.ask:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.fab{display:none}
+@media(max-width:700px){
+ body{padding-bottom:84px}
+ .hero svg{display:none}
+ .hero p{font-size:17px;margin:10px 0 16px}
+ .facts{gap:6px 14px;font-size:14px}
+ header.band{padding-block:24px}
+ .fab{display:flex;position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:4;box-shadow:0 6px 18px -6px rgba(0,0,0,.45)}
+ article h3 button{height:112px}
+}
+.fee{font-weight:700;font-size:19px;white-space:nowrap;color:var(--hot)}
+.meta{font-size:14px;color:var(--soft);font-weight:600}
+article p{margin:0}
+.note{font-size:15px;font-weight:600}
+.empty{display:none;padding:24px 0;color:var(--soft)}
+.know{background:var(--band);color:var(--bandink);margin-top:56px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:20px}
+.cols ul{margin:0;padding-left:20px}.cols li{margin-bottom:8px}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+ol.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bandink);color:var(--band);font-size:18px}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.times li{padding:6px 12px;border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700;margin:0}
+footer{text-align:center;color:var(--soft);font-size:15px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.steam{animation:rise 3s ease-in-out infinite}.steam:nth-child(2){animation-delay:1s}.steam:nth-child(3){animation-delay:2s}@keyframes rise{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>iishika Culinary Classes</h1>
+      <p>One-on-one, hands-on vegetarian cooking classes at our studio in JP Nagar 1st Phase, Bengaluru. Pick a course below and message us on WhatsApp to book.</p>
+      <a class="btn" href="https://wa.me/917411465929">Message us on WhatsApp</a>
+      <div class="facts"><span>One-on-one</span><span>Beginner friendly</span><span>Professionals welcome</span><span>All vegetarian</span></div>
+    </div>
+    <svg viewBox="0 0 400 300" role="img" aria-label="A kadhai with steam rising, beside bowls of spices">
+      <ellipse cx="200" cy="262" rx="170" ry="16" fill="#000" opacity=".12"/>
+      <path class="steam" d="M170 92c-14-16 14-26 0-44" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+      <path class="steam" d="M205 86c-14-16 14-26 0-44" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+      <path class="steam" d="M240 92c-14-16 14-26 0-44" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+      <path d="M60 128h280c0 78-62 124-140 124S60 206 60 128z" fill="#2b2622"/>
+      <path d="M60 128h280c-4 30-18 56-40 76-26-30-160-30-200 0-22-20-36-46-40-76z" fill="#3b342e"/>
+      <ellipse cx="200" cy="128" rx="140" ry="22" fill="#4a423b"/>
+      <ellipse cx="200" cy="130" rx="122" ry="16" fill="#c8321e"/>
+      <ellipse cx="185" cy="126" rx="60" ry="7" fill="#e65a33" opacity=".8"/>
+      <circle cx="160" cy="130" r="7" fill="#fff4dc"/><circle cx="205" cy="133" r="6" fill="#fff4dc"/><circle cx="240" cy="127" r="7" fill="#fff4dc"/><circle cx="182" cy="124" r="4" fill="#3f8a3a"/><circle cx="226" cy="134" r="4" fill="#3f8a3a"/>
+      <path d="M58 140c-26-4-36 10-28 22 6 8 20 6 32-2" fill="none" stroke="#2b2622" stroke-width="10" stroke-linecap="round"/>
+      <path d="M342 140c26-4 36 10 28 22-6 8-20 6-32-2" fill="none" stroke="#2b2622" stroke-width="10" stroke-linecap="round"/>
+      <path d="M14 246h70c0 14-14 22-35 22s-35-8-35-22z" fill="#fff4dc"/><ellipse cx="49" cy="246" rx="35" ry="8" fill="#e8a317"/>
+      <path d="M316 246h70c0 14-14 22-35 22s-35-8-35-22z" fill="#fff4dc"/><ellipse cx="351" cy="246" rx="35" ry="8" fill="#b8321c"/>
+    </svg>
+  </div>
+</header>
+
+<nav aria-label="Find a course">
+  <div class="find"><input id="q" type="search" placeholder="Search a course or a dish, like dosa or pizza" aria-label="Search courses and dishes"></div>
+  <div class="scroll" id="tabs"></div>
+</nav>
+
+<main class="band" style="padding-top:24px">
+  <div class="wrap">
+    <p class="status"><span id="count" aria-live="polite"></span><span>Fees are per person and include GST. Short courses run over about 2 to 3 sessions of 2 hours each.</span></p>
+    <div id="list"></div>
+    <p class="empty" id="none">No course matches that. Message us on WhatsApp and we will help you find one.</p>
+  </div>
+</main>
+
+<section class="band know" id="how-to-book">
+  <div class="wrap">
+    <h2>How to book</h2>
+    <div class="cols">
+      <ol class="steps">
+        <li><b>1</b><span>Message us on WhatsApp at +91 74114 65929 with the course you like.</span></li>
+        <li><b>2</b><span>Book your slot on the calendar link we send you, one session at a time.</span></li>
+        <li><b>3</b><span>Pay to confirm. Your booking is confirmed once payment is in.</span></li>
+      </ol>
+      <div>
+        <strong>Class timings</strong>
+        <ul class="times"><li>10 to 12</li><li>1 to 3</li><li>3 to 5</li><li>5 to 7</li></ul>
+        <p>Weekend classes are available and fill fast, so book at least 3 to 4 days ahead.</p>
+      </div>
+      <ul>
+        <li>Every class is one-on-one and hands-on, with your own station.</li>
+        <li>Everything is provided. Bring boxes to take home what you cook.</li>
+        <li>You get written recipes with measurements.</li>
+        <li>Coming with a friend? Each person pays the course fee.</li>
+        <li>Booking more than 10 courses? You get 10% off.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<a class="btn fab" href="https://wa.me/917411465929">Message us on WhatsApp</a>
+
+<footer class="band">
+  <div class="wrap">iishika Culinary Classes, JP Nagar 1st Phase, Bengaluru. WhatsApp +91 74114 65929. <a href="https://iishika.in">iishika.in</a></div>
+</footer>
+
+<script>
+{
+const S='About 2 to 3 sessions, 2 hours each';
+const cats=[
+{
+"id": "north-indian",
+"name": "North Indian",
+"lead": "Restaurant-style curries, breads, rice and starters.",
+"items": [
+[
+"Curries 1",
+5400,
+"Butter Paneer, Shahi Paneer, Malai Kofta, Palak Paneer, Dal Makhni, Navratan Kurma, Pindi Chole, Kashmiri Dum Aloo, Shahi Kofta, Punjabi Rajma and Baby Corn Kadai.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Curries 2",
+5400,
+"Dal Fry, Veg Kurma, Peas Paneer, Channa Masala, Veg Hyderabadi, Aloo Do Pyaza, Paneer Bhurji, Aloo Jeera, Aloo Gobi Fry, Bhindi Masala, Achari Paneer, Aloo ka Bharta and Baingan ka Bharta.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Indian Bread",
+5400,
+"Roti, Naan, Kulcha, Paratha, Missi Roti, Aloo Paratha, Tandoori Roti, Poori, Bhature and Bajra Roti or Makki Roti.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Khichdi",
+5400,
+"Traditional Khichdi, Moong Dal Khichdi, Ram Khichdi, Mughlai Khichdi, Palak Khichdi, Panch Phoran Khichdi, Panch Dhan Khichdi, Pav Bhaji Khichdi, Khatti Methi Khichdi, Lehsun Khichdi and Sabudana Khichdi.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Biryani",
+6500,
+"Hyderabadi Dum Biryani, Mughlai Biryani, Awadhi Biryani, Paneer Biryani, Fruit Biryani and Dry Fruit Biryani.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Pulao",
+5400,
+"Tawa Pulao, Corn Pulao, Moti Pulao, Navratan Pulao, Kesari Pulao, Paneer Pulao, Tri Colour Pulao, Kashmiri Pulao and Matar Pulao.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Rajasthani",
+5400,
+"Panch Kuta, Papad ki Sabji, Govind Gatta, Dal Baati, Lehsun ki Chutney, Ker Sangri, Bajra ki Roti, Panchmel ki Sabji and Bhakri Roti.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Gujarati",
+5400,
+"Guvar Fali nu Shaak, Khatti Mithi Amchur, Undhiyu, Ganthiya nu Shaak, Dal Dhokli, Methi Thepla, Khaman Dhokla and Dal and Kadhi.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Starters",
+5700,
+"Paneer Tikka, Babycorn Fry, Hara Bhara Kebab, Sholey Kebab, Gold Coin, Tandoori Gobi, Lahori Seekh Kebab, Paneer Malai Tikka and Hariyali Mushroom Tikka.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Customised North Indian",
+7000,
+"You choose the rotis and curries you want to learn. Moti Pulao and Gulab Jamun are always included.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+]
+]
+},
+{
+"id": "south-indian",
+"name": "South Indian",
+"lead": "Breakfast classics, rice dishes and Karnataka home food.",
+"items": [
+[
+"South Indian 1",
+5400,
+"Idli, Plain Dosa, Onion Dosa, Masala Dosa, Rava Idli, Vada, Sambhar, Chutney and Sagu.",
+"About 2 to 3 sessions, 2 hours each",
+"Booked on two days in a row, as the batter ferments overnight.",
+"Idli and Dosa"
+],
+[
+"South Indian 2",
+5400,
+"Puliyogare, Chitranna, Pongal, Bisibele Bath, Vangi Bath, Pudina Rice, Tomato Bath, Pulao and Menthya Bath.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"South Indian 3",
+5000,
+"Khara Bath, Kesari Bath, Shavige Bath, Uddina Vada, Bonda Soup, Masala Bajji and Payasam.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"South Indian 4",
+6000,
+"Bassaru, Hagalakayi Gojju, Avarekai Curry, Ennegai, Ragi Mudde, Akki Roti, Maseppu, Soppina Saaru, Obbattu and Rasam.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+]
+]
+},
+{
+"id": "chaats",
+"name": "Chaats",
+"lead": "Street food from across India.",
+"items": [
+[
+"North Indian Chaats",
+6000,
+"Aloo Chaat, Bread Pakoda, Samosa, Kachori, Vada Pav, Katori Chaat, Pav Bhaji, Chole Bhature, Moonglet and Dahi Vada.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Chaats from Rajasthan and Gujarat",
+6000,
+"Samosa, Kachori, Mirchi Vada, Kadhi Pakodi, Pitod, Patra, Khaman, Muthia and Kofta.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"All the Way from Mumbai",
+6000,
+"Ragda Pattice, Pav Bhaji, Dabeli, Vada Pav, SPDP, Kothimbir Vadi and Tawa Pulao.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"South Indian Chaats",
+6000,
+"Pani Puri, Bhel Puri, Cutlet, Aloo Puri, Dahi Puri, Masala Puri, Sev Puri, Congress and Girmit or Hesarubele.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+]
+]
+},
+{
+"id": "baking",
+"name": "Baking",
+"lead": "All baking is eggless.",
+"items": [
+[
+"Breads and Doughnuts",
+7000,
+"Wheat Flour Bread, Multigrain Loaf, Pav, Banana Bread, Focaccia, Cinnamon Roll, Hot Cross Bun, Chocolate Doughnut, Masala Doughnut and Garlic Bread.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Cakes",
+7000,
+"Vanilla Sponge Cake, Pineapple Upside Down Cake, Fruit Cake, Bundt Chocolate Cake, Banana Cake, Red Velvet Muffins, Chocolate Walnut Muffin, Dates Almond Pound Cake and Brownie.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Pastries",
+10000,
+"Black Forest, Vanilla, Strawberry, Pineapple, Chocolate Cake, Cheese Cake and Red Velvet.",
+"About 2 to 3 sessions, 2 hours each",
+"Take the Cakes course first.",
+""
+],
+[
+"Cookies and Biscuits",
+6000,
+"Butter Biscuits, Chilli Biscuit, Choco Chip Cookies, Almond Biscotti, Coconut Cookie, Coffee Walnut Cookie, Arabian Cookies and Jam Centre.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Pie and Tarts",
+8000,
+"Apple Pie, Banoffee Pie, Lemon Tart, Quiche, Mango Cheese Cake, Mud Pie, Veg Puff and Baklava.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+]
+]
+},
+{
+"id": "desserts-drinks",
+"name": "Desserts and drinks",
+"lead": "Sweets, shakes and drinks. All drinks are non-alcoholic.",
+"items": [
+[
+"Indian Desserts",
+7000,
+"Gulab Jamun, Kaju Katli, Besan Laddu, Rava Laddu, Pista Roll, Coconut Burfi, Milk Peda, Kesar Peda, Rasgulla and Ras Malai.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Gourmet Desserts",
+8000,
+"Trifle Pudding, Chocolate Mousse, Panna Cotta, Creme Caramel, Rice Pudding, Tiramisu, Rocky Road in a Jar and Bread Butter Pudding.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Mocktails",
+15000,
+"Virgin Mojito, Pina Colada, CocoCucuLimi, Spicy Pine, Blue Lagoon, Virgin Colada, Hawaiian, Bloody Mary and Fruit Punch.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Milkshakes",
+9200,
+"Caramel Milkshake, Chocolate Oreo, Hazelnut Thick Shake, Berry Berry Shake, Coffee Nutella, Peanut Butter Banana, Kesar Badam Milkshake, Butter Fruit Milkshake, Vanilla Milkshake and Bubblegum Milkshake. Also offered as thick shakes.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Gourmet Drinks",
+18000,
+"Mary Berry Fused, Sparkling Pomerries, The Merry Thought, The Cookie Rookie, Ferrero in a Jar, Basil Mantra, Chameleon by Nature, Smoking Star and Fairy Floss.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Lassi",
+7000,
+"Kesar Lassi, Dry Fruit Lassi, Malai Lassi, Mango Lassi, Paan Lassi, Banana Caramel Lassi, Butterscotch Lassi, Strawberry Lassi and Protein Lassi.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+]
+]
+},
+{
+"id": "frozen-desserts",
+"name": "Frozen desserts",
+"lead": "Ice-creams, gelatos, froyo and sundaes.",
+"items": [
+[
+"Ice-creams",
+10000,
+"Ice cream: Vanilla, Pista, Black Currant, Mango and Strawberry. Kulfi: Kesar, Pista, Badam and Mava. Ice pops: Orange, Cola, Strawberry and Mango.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Ice-cream Sundaes",
+6000,
+"Gudbud, Banana Split, Roasted Almonds, Butterscotch Fudge, Pan Pasand, Choconut Fudge, Litchi Sundae and Royal Sundae.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Gelatos",
+10000,
+"Mango, Choco Chip, Pistachio, Mint Chocolate, Vanilla, Strawberry and Irish Cream.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Froyo",
+6000,
+"Kiwi, Peanut Butter, Chocolate, Litchi, Butterscotch and Hazelnut.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Gourmet Sundaes",
+15000,
+"Earthquake, Red Velvet, Walnut Pie Fudge Slush, Ferrero Rocher Jar, Strawberry Parfait, Dulce de Leche Fantasy and Daucus Delight.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+]
+]
+},
+{
+"id": "around-the-world",
+"name": "Around the world",
+"lead": "Favourites from many kitchens.",
+"items": [
+[
+"Burgers and Sandwiches",
+6000,
+"American Cheese Burger, Peri Peri Paneer Burger, Aloo Tikki Burger, Popper Slider, Corn Sandwich, Coleslaw Sandwich, Tadka Sandwich, Veg Grill Sandwich and PNB Sandwich. Activated charcoal buns and red buns on request.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Salads",
+6000,
+"Sprouts Salad, Kachumber Salad, Russian Salad, Greek Salad, Tex Mex Salad, Tropicana, Avocado and Cobb Salad.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Soups",
+5000,
+"Gazpacho, French Onion Soup, Tomato Soup, Corn Soup, Thukpa, Lemon Coriander Soup, Lentil Soup, Cream of Vegetable and Cream of Mushroom.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Continental",
+7000,
+"Mashed Potatoes, Hash Brown, Pancakes, Mac and Cheese, Spaghetti Bolognese, Au Gratin, Veg Moussaka, Baked Aubergine, Roesti and Greens and Veg Stew.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Mexican",
+8500,
+"Salsa, Burritos, Guacamole, Nachos, Tacos, Quesadilla, Enchilada, Chili Con Carne (veg), Tamales, Paneer Fajitas and Corn Soup.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Mediterranean",
+8000,
+"Pita Bread, Baba Ganoush, Lebanese Tabbouleh, Hummus, Falafel, Fatayer (baked spinach pastry), Manakeesh, Fattoush, Labneh and Adas Bhamod (lentil soup).",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Finger Food",
+6500,
+"Cheese Garlic Potato Pops, Potato Wedges, Jalapeno Balls, Cheesy Bean Nachos, Honey Chilli Fry, Tempura, Cheese Peas Cannelloni, Teriyaki Mushroom, Ghee Roast Paneer and CCP.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+]
+]
+},
+{
+"id": "italian",
+"name": "Italian",
+"lead": "Pasta is taught within the Italian courses.",
+"items": [
+[
+"Antipasti",
+7000,
+"Antipasto, Pale di Patate (baked potato), Arancini (fried rice balls), Funghi Trifolati (sauteed mushroom), Polenta Farcita (stuffed maize), Spanakopita Marinati (spicy filo pastry), Empanadas (fried turnover pastry) and Taralli (baked savoury biscuit).",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Salads (Insalata)",
+6000,
+"Caesar Salad, Caprese, Mista (mixed salad), Cipolla Rosa (chives salad), Giardiniera (mixed pickled salad), Pasta Salad, Fruit Salad, Quinoa Salad and Trattoria Florence.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Soups (Zuppa)",
+5000,
+"Minestrone, Crema di Funghi, Broccoli, Zucca, Cipolle (onion), Pappa al Pomodoro (tomato), Cappelletti in Brodo (pasta soup) and Tomato Minestrone.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Pizza",
+12000,
+"Margherita, Marinara, Bianca, Quattro Stagioni and Quattro Formaggi.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Main Course",
+8000,
+"Penne del Barone, Bechamel Pasta, Arrabiata Fusilli, Pesto Spaghetti, Tortellini di Zucca, Ravioli, Lasagne al Forno and Risotto Verdure.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+]
+]
+},
+{
+"id": "asean",
+"name": "ASEAN",
+"lead": "Chinese, Indo-Chinese and South East Asian.",
+"items": [
+[
+"Chinese Starters",
+8000,
+"Honey Chilli Potato, Kung Pao Paneer, Stir Fried Water Chestnuts Hunan Style, Crispy Ginger Cauliflower, Julienne Potatoes with Truffle Oil or Crispy Corn Cubes, Youtiao, Sichuan Style Dumplings, Tei Pei Tofu, Lee Fu Peanut Tofu, Lotus Stem Shanghai and Veggies Tossed in 5 Spice.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Rice and Noodles",
+7000,
+"Napa Fried Rice with Tossed Veggies, He Ye Rice, Singapore Style Fried Noodles, Noodles with Soya Braised Veggies, Hakka Noodles, Lo Mein Noodles, Vegetables in Claypot (chilli basil), Stuffed Bao Bun, Stir Fried Vegetables and Tofu in Hoisin Sauce, Exotic Veggies and Tofu Sizzler and Dao Xiao Mian.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Soups",
+5000,
+"Manchow, Lung Fung, Clear Vegetable, Cinnamon, Sweetcorn, Hot and Sour, Noodle Soup and Hunan Wonton Soup.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Indo-Chinese",
+5500,
+"Spring Rolls, Gobi Manchurian, Singa Veg Manchurian, Paneer Chilli, American Chopsuey, Veg Fried Rice, Veg Noodles, Chinese Chaat, Singa Noodles and Honey Chilli Potato.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Malay and Balinese",
+9000,
+"Nasi Lemak, Assam Laksa, Curry Laksa, Rojak, Tofu Satay, Kare Sayur, Pepes Jamur, Kolak Pisang, Nasi Goreng and Roti Jala.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Thai",
+9000,
+"Tom Yum Soup, Pad Thai, Fried Rice, Mango Sticky Rice, Som Tum, Green Curry, Red Curry, Massaman Curry, Tod Man Khao Pod and Spring Roll.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Vietnamese",
+9000,
+"Pho, Chuoi Kho Nghe, Tofu in Claypot, Banh Xeo, Nuong La Chin, Spring Rolls, Sup Carl, Hot and Sour Tofu, Bitter Melon Soup and Cao Lau.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+]
+]
+},
+{
+"id": "newer-courses",
+"name": "Newer courses",
+"lead": "Recently added courses. Message us on WhatsApp for the latest details.",
+"items": [
+[
+"Korean",
+12000,
+"Sides (banchan): Kimchi (4 types), Sigeumchi Namul (seasoned spinach), Danmuji (pickled radish) and Gamja Jorim (Korean potatoes). Noodles and rice: Ramyeon, Japchae, Jjajangmyeon and Bibimbap. Also Korean Style Fried Tofu and Mandu.",
+"About 2 to 3 sessions, 2 hours each",
+"",
+""
+],
+[
+"Advanced South Indian",
+null,
+"Ask us on WhatsApp for the dish list and fee.",
+"Ask us on WhatsApp for the length",
+"",
+"Rameshwaram style"
+]
+]
+},
+{
+"id": "diplomas",
+"name": "Diplomas",
+"lead": "3 months, 2 days a week, 2 hours a day.",
+"items": [
+[
+"Indian Cooking Diploma",
+65000,
+"Basics, breads, restaurant-style curries and gravies, dals, starters on the tandoor, Indian desserts, soups and shorbas, Indo-Chinese, South Indian and rice.",
+"3 months, 2 days a week",
+"",
+""
+],
+[
+"Italian Diploma",
+65000,
+"Basics, sauces and pasta from scratch, antipasti, salads and soups, pasta, pizza dough and sauces, risotto, and desserts.",
+"3 months, 2 days a week",
+"",
+""
+],
+[
+"Around the World Diploma",
+65000,
+"Basics, Mediterranean, burgers and sandwiches, Italian and Thai.",
+"3 months, 2 days a week",
+"",
+""
+],
+[
+"Baking Diploma",
+55000,
+"Basics, cakes and cupcakes, pastries, breads and buns, cookies and biscuits, and pies and tarts. All eggless.",
+"3 months, 2 days a week",
+"",
+""
+],
+[
+"Beginners Diploma",
+40000,
+"North Indian, Indo-Chinese, Italian, breakfast, salads, soups, street food, rice and desserts.",
+"3 months, 2 days a week",
+"",
+""
+]
+]
+}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>n?'Rs '+n.toLocaleString('en-IN'):'Ask us';
+document.getElementById('tabs').innerHTML=cats.map(c=>'<a href="#'+c.id+'">'+esc(c.name)+'</a>').join('');
+const dishes=t=>{const x=t.replace(/\.$/,'');if(!x.includes(',')||/[.:]\s/.test(x))return '<p>'+esc(t)+'</p>';const l=x.split(/, | and (?=[^,]*$)/);return '<p class="lbl">What you will cook</p><ul class="dishes">'+l.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>'};
+const wa=n=>'https://wa.me/917411465929?text='+encodeURIComponent('Hi, I would like to know more about the '+n+' course.');
+let uid=0;
+document.getElementById('list').innerHTML=cats.map(c=>'<section class="cat" id="'+c.id+'"><h2>'+esc(c.name)+'</h2><p class="lead">'+esc(c.lead)+'</p><div class="grid">'+c.items.map(i=>{const id='c'+(uid++);const nm=i[0]+(i[5]?' ('+i[5]+')':'');return '<article data-s="'+esc((c.name+' '+i[0]+' '+i[5]+' '+i[2]).toLowerCase())+'"><h3><button type="button" aria-expanded="false" aria-controls="'+id+'"><span class="nm"><b>'+esc(i[0])+'</b>'+(i[5]?'<small>'+esc(i[5])+'</small>':'')+'</span><span class="fee">'+rs(i[1])+'</span><span class="meta">'+esc(i[3]||S)+'</span><span class="chev" aria-hidden="true">Dishes</span></button></h3><div class="more" id="'+id+'" hidden>'+dishes(i[2])+(i[4]?'<p class="note">'+esc(i[4])+'</p>':'')+'<a class="ask" href="'+esc(wa(nm))+'">Message us on WhatsApp</a></div></article>'}).join('')+'</div></section>').join('');
+const setOpen=(a,o)=>{const b=a.querySelector('button');b.setAttribute('aria-expanded',o);a.querySelector('.more').hidden=!o;a.classList.toggle('open',o)};
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('h3 button');if(!b)return;const a=b.closest('article');const o=b.getAttribute('aria-expanded')!=='true';a.dataset.user=o?'1':'';setOpen(a,o)});
+const q=document.getElementById('q'),count=document.getElementById('count'),none=document.getElementById('none');
+const total=cats.reduce((a,c)=>a+c.items.length,0);
+const run=()=>{const t=q.value.trim().toLowerCase();let n=0;
+ document.querySelectorAll('section.cat').forEach(sec=>{let k=0;sec.querySelectorAll('article').forEach(a=>{const ok=!t||a.dataset.s.includes(t);a.hidden=!ok;setOpen(a,!!(t&&ok)||a.dataset.user==='1');if(ok)k++});sec.hidden=k===0;n+=k});
+ count.textContent=t?n+' of '+total+' courses':total+' courses. Tap one to see the dishes.';none.style.display=n?'none':'block'};
+q.addEventListener('input',run);run();
+}
+</script>
+</body>
+</html>
