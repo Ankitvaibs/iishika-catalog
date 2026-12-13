@@ -76,6 +76,9 @@ article.open .chev::after{transform:translateY(2px) rotate(-135deg)}
 article p{margin:0}
 .note{font-size:15px;font-weight:600}
 .empty{display:none;padding:24px 0;color:var(--soft)}
+.custom{margin-top:36px;padding:clamp(20px,4vw,32px);border-radius:16px;background:var(--tint);border:1px solid var(--hot)}
+.custom p{margin:8px 0 16px;max-width:40em}
+.custom .ask{display:inline-flex;padding:0 22px}
 .know{background:var(--band);color:var(--bandink);margin-top:56px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:20px}
 .cols ul{margin:0;padding-left:20px}.cols li{margin-bottom:8px}
@@ -127,6 +130,11 @@ footer{text-align:center;color:var(--soft);font-size:15px}
     <p class="status"><span id="count" aria-live="polite"></span><span>Fees are per person and include GST. Short courses run over about 2 to 3 sessions of 2 hours each.</span></p>
     <div id="list"></div>
     <p class="empty" id="none">No course matches that. Message us on WhatsApp and we will help you find one.</p>
+    <section class="custom" id="custom-made">
+      <h2>You name it, we teach it</h2>
+      <p>Custom-made courses. Don't see the dish or cuisine you want? Tell us what you would like to cook, and we will put together a course just for you and share its dishes, sessions and fee.</p>
+      <a class="ask" href="https://wa.me/917411465929?text=Hi%2C%20I%20would%20like%20a%20custom-made%20course.%20I%20want%20to%20learn%3A%20">Ask for a custom-made course</a>
+    </section>
   </div>
 </main>
 
@@ -725,7 +733,7 @@ const cats=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rs=n=>n?'Rs '+n.toLocaleString('en-IN'):'Ask us';
-document.getElementById('tabs').innerHTML=cats.map(c=>'<a href="#'+c.id+'">'+esc(c.name)+'</a>').join('');
+document.getElementById('tabs').innerHTML=cats.map(c=>'<a href="#'+c.id+'">'+esc(c.name)+'</a>').join('')+'<a href="#custom-made">You name it</a>';
 const dishes=t=>{const x=t.replace(/\.$/,'');if(!x.includes(',')||/[.:]\s/.test(x))return '<p>'+esc(t)+'</p>';const l=x.split(/, | and (?=[^,]*$)/);return '<p class="lbl">What you will cook</p><ul class="dishes">'+l.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>'};
 const wa=n=>'https://wa.me/917411465929?text='+encodeURIComponent('Hi, I would like to know more about the '+n+' course.');
 let uid=0;
